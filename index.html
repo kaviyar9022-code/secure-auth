@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureAuth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1>SecureAuth</h1>
+  <p id="msg" role="status"></p>
+
+  <form id="login">
+    <h2>Sign in</h2>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <button>Sign in</button>
+    <p class="links"><a href="#register">Create account</a><a href="#forgot">Forgot password?</a></p>
+  </form>
+
+  <form id="register" hidden>
+    <h2>Create account</h2>
+    <label>Name<input name="name" required></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <small>8+ characters with uppercase, lowercase and a number.</small>
+    <button>Register</button>
+    <p class="links"><a href="#login">Back to sign in</a></p>
+  </form>
+
+  <form id="verify" hidden>
+    <h2>Verify OTP</h2>
+    <label>6-digit code<input name="otp" inputmode="numeric" maxlength="6" required></label>
+    <button>Verify</button>
+    <p class="links"><a href="#login">Back to sign in</a></p>
+  </form>
+
+  <form id="forgot" hidden>
+    <h2>Forgot password</h2>
+    <label>Email<input name="email" type="email" required></label>
+    <button>Send OTP</button>
+    <p class="links"><a href="#login">Back to sign in</a></p>
+  </form>
+
+  <form id="reset" hidden>
+    <h2>Set new password</h2>
+    <label>OTP<input name="otp" inputmode="numeric" maxlength="6" required></label>
+    <label>New password<input name="password" type="password" required></label>
+    <button>Reset password</button>
+    <p class="links"><a href="#login">Back to sign in</a></p>
+  </form>
+
+  <section id="dashboard" hidden>
+    <h2>Dashboard</h2>
+    <p id="who"></p>
+    <ul id="users"></ul>
+    <button id="logout">Sign out</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
